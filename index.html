@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DPMPTSP – Dinas Penanaman Modal & Pelayanan Terpadu Satu Pintu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --blue: #1a3a6e;
+      --gold: #c8a84b;
+      --gold-light: #f0d07a;
+      --white: #ffffff;
+      --off-white: #f7f8fc;
+      --gray: #6b7280;
+      --light-gray: #e5e8ef;
+      --accent: #e63946;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--navy);
+      color: #aab8cc;
+      font-size: 12px;
+      padding: 6px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(10,22,40,.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+    .nav-title { line-height: 1.2; }
+    .nav-title strong { font-size: 15px; font-weight: 700; color: var(--navy); display: block; }
+    .nav-title span { font-size: 11px; color: var(--gray); }
+
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { background: var(--off-white); color: var(--blue); }
+    .nav-links a.active { background: var(--blue); color: var(--white); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      font-weight: 700 !important;
+      padding: 10px 20px !important;
+      border-radius: 10px !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1d5099 100%);
+      color: var(--white);
+      padding: 80px 40px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,168,75,.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -60px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,168,75,.18);
+      border: 1px solid rgba(200,168,75,.4);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: .5px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,.78);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,168,75,.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-card .lbl {
+      font-size: 12px;
+      color: rgba(255,255,255,.7);
+      margin-top: 4px;
+    }
+
+    /* ── WAVE DIVIDER ── */
+    .wave { display: block; width: 100%; height: 60px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 70px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3vw, 36px);
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--gray);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ── LAYANAN ── */
+    .layanan-bg { background: var(--white); }
+    .layanan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .layanan-card {
+      background: var(--off-white);
+      border: 2px solid var(--light-gray);
+      border-radius: 16px;
+      padding: 28px 22px;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .layanan-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .layanan-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(26,58,110,.12);
+    }
+    .layanan-card:hover::before { transform: scaleX(1); }
+    .layanan-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--blue), #1d5099);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .layanan-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .layanan-card p { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+
+    /* ── PROSEDUR ── */
+    .prosedur-bg { background: var(--off-white); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 20px 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      border: 4px solid var(--white);
+      box-shadow: 0 4px 16px rgba(26,58,110,.25);
+    }
+    .step h4 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .step p { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+    /* ── BERITA ── */
+    .berita-bg { background: var(--white); }
+    .berita-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .berita-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--light-gray);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .berita-card:hover {
+      box-shadow: 0 16px 40px rgba(10,22,40,.1);
+      transform: translateY(-4px);
+    }
+    .berita-img {
+      height: 180px;
+      background: linear-gradient(135deg, var(--blue) 0%, #1d5099 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .berita-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .berita-body { padding: 20px; }
+    .berita-date { font-size: 11px; color: var(--gray); margin-bottom: 8px; }
+    .berita-body h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+    .berita-body p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .berita-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      margin-top: 12px;
+    }
+    .berita-link:hover { color: var(--gold); }
+
+    /* ── KONTAK ── */
+    .kontak-bg {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+    }
+    .kontak-bg .section-title { color: var(--white); }
+    .kontak-bg .section-sub { color: rgba(255,255,255,.7); }
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .kontak-info { display: flex; flex-direction: column; gap: 20px; }
+    .kontak-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .kontak-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(200,168,75,.2);
+      border: 1px solid rgba(200,168,75,.4);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .kontak-item h4 { font-size: 13px; font-weight: 600; color: var(--gold-light); margin-bottom: 4px; }
+    .kontak-item p { font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.6; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--white);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color .2s, background .2s;
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.4); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--navy); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e1c;
+      color: rgba(255,255,255,.55);
+      padding: 48px 40px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand p { font-size: 13px; line-height: 1.7; margin-top: 12px; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin-bottom: 20px; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* ── FLOATING BUTTON ── */
+    .fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .fab-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+      transition: transform .2s;
+    }
+    .fab-btn:hover { transform: scale(1.1); }
+    .fab-wa { background: #25d366; }
+    .fab-top { background: var(--navy); color: var(--gold); font-size: 16px; }
+
+    /* ── MODAL EDIT ── */
+    .edit-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: linear-gradient(90deg, var(--accent), #c1121f);
+      color: var(--white);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 9999;
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(-100%);
+      transition: transform .3s;
+    }
+    .edit-bar.active { transform: translateY(0); }
+    .edit-bar-btns { display: flex; gap: 10px; }
+    .edit-bar-btns button {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .edit-bar-btns button.save { background: var(--white); color: var(--accent); }
+    .edit-bar-btns button:hover:not(.save) { background: rgba(255,255,255,.15); }
+
+    [contenteditable="true"] {
+      outline: 2px dashed rgba(230,57,70,.5);
+      border-radius: 4px;
+      cursor: text;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid var(--accent);
+      background: rgba(230,57,70,.04);
+    }
+
+    /* ── PENGUMUMAN ── */
+    .pengumuman {
+      background: linear-gradient(90deg, #fff3cd, #ffeaa7);
+      border-left: 5px solid var(--gold);
+      padding: 14px 24px;
+      font-size: 13.5px;
+      color: #856404;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pengumuman strong { font-weight: 700; }
+    .pengumuman-close {
+      margin-left: auto;
+      cursor: pointer;
+      font-size: 18px;
+      color: #856404;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 50px 20px 70px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      section { padding: 50px 20px; }
+      .kontak-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .6s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    .delay-4 { animation-delay: .4s; }
+  </style>
+</head>
+<body>
+
+<!-- EDIT BAR -->
+<div class="edit-bar" id="editBar">
+  ✏️ Mode Edit Aktif — Klik teks mana saja untuk mengeditnya
+  <div class="edit-bar-btns">
+    <button onclick="saveEdits()">💾 Simpan (Print/PDF)</button>
+    <button onclick="toggleEdit()" class="save">✕ Keluar Edit</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar" id="topbar">
+  <span>📍 Jl. Contoh No. 1, Kota Anda | Jam Layanan: Senin–Jumat 08.00–16.00 WIB</span>
+  <span>📞 (021) 000-0000 &nbsp;|&nbsp; ✉ <a href="mailto:info@dpmptsp.go.id">info@dpmptsp.go.id</a></span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">DP</div>
+    <div class="nav-title">
+      <strong>DPMPTSP</strong>
+      <span>Dinas Penanaman Modal & PTSP</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#beranda" class="active">Beranda</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#prosedur">Prosedur</a>
+    <a href="#berita">Berita</a>
+    <a href="#kontak">Kontak</a>
+    <a href="#kontak" class="nav-cta">Ajukan Izin</a>
+  </div>
+  <button onclick="toggleEdit()" style="background:var(--accent);color:white;border:none;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;">✏️ Edit Website</button>
+</nav>
+
+<!-- PENGUMUMAN -->
+<div class="pengumuman" id="pengumuman">
+  <span>📢</span>
+  <span><strong>Pengumuman:</strong> Layanan OSS (Online Single Submission) kini tersedia 24 jam secara online. <a href="#" style="color:#533f0a;font-weight:700;">Pelajari lebih lanjut →</a></span>
+  <button class="pengumuman-close" onclick="document.getElementById('pengumuman').style.display='none'">✕</button>
+</div>
+
+<!-- HERO -->
+<section id="beranda" class="hero">
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-badge">🏛️ PELAYANAN PEMERINTAH TERPADU</div>
+      <h1>Investasi & <span>Perizinan</span> Lebih Mudah, Lebih Cepat</h1>
+      <p>Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu hadir untuk memberikan kemudahan layanan perizinan, rekomendasi, dan penanaman modal dengan sistem transparan dan modern.</p>
+      <div class="hero-btns">
+        <a href="#layanan" class="btn-primary">🚀 Lihat Layanan Kami</a>
+        <a href="#prosedur" class="btn-outline">📋 Cara Pengajuan</a>
+      </div>
+    </div>
+    <div class="hero-stats fade-up delay-2">
+      <div class="stat-card">
+        <span class="num" id="stat1">1.200+</span>
+        <span class="lbl">Izin Diterbitkan Tahun Ini</span>
+      </div>
+      <div class="stat-card">
+        <span class="num" id="stat2">98%</span>
+        <span class="lbl">Tingkat Kepuasan Pemohon</span>
+      </div>
+      <div class="stat-card">
+        <span class="num" id="stat3">3 Hari</span>
+        <span class="lbl">Rata-rata Waktu Proses</span>
+      </div>
+      <div class="stat-card">
+        <span class="num" id="stat4">24/7</span>
+        <span class="lbl">Layanan Online OSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan" class="layanan-bg">
+  <div class="section-inner">
+    <div class="section-label">Layanan Kami</div>
+    <h2 class="section-title">Jenis Perizinan & Layanan</h2>
+    <p class="section-sub">Kami menyediakan berbagai jenis perizinan dan non-perizinan untuk mendukung pertumbuhan investasi dan usaha di daerah kami.</p>
+    <div class="layanan-grid">
+      <div class="layanan-card">
+        <div class="layanan-icon">🏗️</div>
+        <h3>Izin Mendirikan Bangunan (IMB/PBG)</h3>
+        <p>Perizinan untuk pembangunan gedung, rumah tinggal, dan fasilitas komersial.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">🏪</div>
+        <h3>Izin Usaha (NIB/SIUP)</h3>
+        <p>Nomor Induk Berusaha dan Surat Izin Usaha Perdagangan untuk pelaku usaha.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">🌿</div>
+        <h3>Izin Lingkungan (AMDAL/UKL-UPL)</h3>
+        <p>Persetujuan lingkungan untuk kegiatan usaha yang berdampak pada lingkungan.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">🏨</div>
+        <h3>Izin Pariwisata & Hiburan</h3>
+        <p>Perizinan hotel, restoran, tempat hiburan, dan usaha pariwisata lainnya.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">🏭</div>
+        <h3>Izin Industri & Pabrik</h3>
+        <p>Izin usaha industri kecil, menengah, dan besar sesuai klasifikasi KBLI.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">💰</div>
+        <h3>Fasilitas Penanaman Modal</h3>
+        <p>Kemudahan dan insentif investasi bagi investor lokal maupun asing.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">🏥</div>
+        <h3>Izin Kesehatan & Klinik</h3>
+        <p>Perizinan operasional klinik, apotik, laboratorium, dan fasilitas kesehatan.</p>
+      </div>
+      <div class="layanan-card">
+        <div class="layanan-icon">📜</div>
+        <h3>Non-Perizinan & Rekomendasi</h3>
+        <p>Surat keterangan, rekomendasi, dan dokumen non-perizinan lainnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSEDUR -->
+<section id="prosedur" class="prosedur-bg">
+  <div class="section-inner">
+    <div class="section-label">Tahapan Layanan</div>
+    <h2 class="section-title">Alur Pengajuan Perizinan</h2>
+    <p class="section-sub">Proses pengajuan izin yang transparan dan efisien dalam beberapa langkah mudah.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Buat Akun OSS</h4>
+        <p>Daftarkan diri di portal oss.go.id atau datang langsung ke loket kami.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Lengkapi Dokumen</h4>
+        <p>Siapkan persyaratan sesuai jenis izin yang diajukan (lihat daftar dokumen).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Ajukan Permohonan</h4>
+        <p>Submit formulir secara online atau langsung di kantor DPMPTSP.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Verifikasi & Tinjauan</h4>
+        <p>Tim kami memverifikasi kelengkapan berkas dan melakukan peninjauan lapangan jika diperlukan.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Terima Izin</h4>
+        <p>Izin diterbitkan dan dapat diunduh secara digital atau diambil di loket.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BERITA -->
+<section id="berita" class="berita-bg">
+  <div class="section-inner">
+    <div class="section-label">Informasi Terkini</div>
+    <h2 class="section-title">Berita & Pengumuman</h2>
+    <p class="section-sub">Tetap update dengan informasi terbaru seputar kebijakan investasi dan layanan perizinan.</p>
+    <div class="berita-grid">
+      <div class="berita-card">
+        <div class="berita-img">📰
+          <span class="berita-tag">Pengumuman</span>
+        </div>
+        <div class="berita-body">
+          <p class="berita-date">15 Maret 2025</p>
+          <h3>Sistem OSS Versi 1.4 Resmi Diluncurkan untuk Kemudahan Perizinan</h3>
+          <p>Pembaruan sistem Online Single Submission menghadirkan fitur tracking status permohonan secara real-time.</p>
+          <a href="#" class="berita-link">Baca selengkapnya →</a>
+        </div>
+      </div>
+      <div class="berita-card">
+        <div class="berita-img">💼
+          <span class="berita-tag">Investasi</span>
+        </div>
+        <div class="berita-body">
+          <p class="berita-date">10 Maret 2025</p>
+          <h3>Forum Investasi Daerah 2025 Catat Minat Investor Rp 2,5 Triliun</h3>
+          <p>Acara tahunan Forum Investasi berhasil menarik puluhan investor domestik dan mancanegara.</p>
+          <a href="#" class="berita-link">Baca selengkapnya →</a>
+        </div>
+      </div>
+      <div class="berita-card">
+        <div class="berita-img">🎓
+          <span class="berita-tag">Sosialisasi</span>
+        </div>
+        <div class="berita-body">
+          <p class="berita-date">5 Maret 2025</p>
+          <h3>Sosialisasi Kemudahan Berusaha bagi UMKM dan Pelaku Usaha Mikro</h3>
+          <p>DPMPTSP mengadakan sosialisasi gratis mengenai kemudahan perizinan bagi pelaku usaha kecil dan menengah.</p>
+          <a href="#" class="berita-link">Baca selengkapnya →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="kontak-bg">
+  <div class="section-inner">
+    <div class="kontak-grid">
+      <div>
+        <div class="section-label">Hubungi Kami</div>
+        <h2 class="section-title">Informasi Kontak & Lokasi</h2>
+        <p class="section-sub">Kami siap membantu Anda. Kunjungi kantor kami atau hubungi melalui saluran berikut.</p>
+        <div class="kontak-info">
+          <div class="kontak-item">
+            <div class="kontak-icon">📍</div>
+            <div>
+              <h4>Alamat Kantor</h4>
+              <p id="alamat">Jl. Contoh No. 1, Kelurahan Contoh, Kecamatan Contoh, Kota Anda 00000</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">📞</div>
+            <div>
+              <h4>Telepon / WhatsApp</h4>
+              <p id="telepon">(021) 000-0000 / 0812-0000-0000</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p id="email">info@dpmptsp.go.id</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">🕐</div>
+            <div>
+              <h4>Jam Layanan</h4>
+              <p id="jamLayanan">Senin – Kamis: 08.00 – 16.00 WIB<br>Jumat: 08.00 – 11.30 WIB<br>Sabtu – Minggu: Tutup</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--gold-light);margin-bottom:20px;font-size:18px;">💬 Kirim Pesan</h3>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap *</label>
+              <input type="text" placeholder="Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label>No. Telepon *</label>
+              <input type="tel" placeholder="0812-xxxx-xxxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@domain.com">
+          </div>
+          <div class="form-group">
+            <label>Jenis Layanan</label>
+            <select>
+              <option>-- Pilih Jenis Layanan --</option>
+              <option>Izin Mendirikan Bangunan (IMB/PBG)</option>
+              <option>Izin Usaha (NIB/SIUP)</option>
+              <option>Izin Lingkungan</option>
+              <option>Izin Pariwisata</option>
+              <option>Izin Industri</option>
+              <option>Penanaman Modal</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pesan / Pertanyaan *</label>
+            <textarea placeholder="Tuliskan pertanyaan atau keperluan Anda..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="alert('Pesan berhasil dikirim! Kami akan merespons dalam 1x24 jam kerja.')" style="align-self:flex-start;">
+            📤 Kirim Pesan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+          <div class="nav-logo" style="width:40px;height:40px;font-size:16px;">DP</div>
+          <strong style="color:white;font-size:14px;">DPMPTSP</strong>
+        </div>
+        <p>Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu. Berkomitmen memberikan pelayanan prima, transparan, dan akuntabel kepada masyarakat dan dunia usaha.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan Utama</h4>
+        <a href="#">Izin Usaha (NIB)</a>
+        <a href="#">IMB / PBG</a>
+        <a href="#">Izin Lingkungan</a>
+        <a href="#">Izin Pariwisata</a>
+        <a href="#">Penanaman Modal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <a href="#">Profil Dinas</a>
+        <a href="#">Visi & Misi</a>
+        <a href="#">Struktur Organisasi</a>
+        <a href="#">Regulasi & Peraturan</a>
+        <a href="#">PPID (Keterbukaan Info)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tautan</h4>
+        <a href="https://oss.go.id" target="_blank">Portal OSS</a>
+        <a href="https://esdm.go.id" target="_blank">BKPM RI</a>
+        <a href="#">Website Pemda</a>
+        <a href="#">Lapor SP4N</a>
+        <a href="#">Survey Kepuasan</a>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2025 DPMPTSP — Hak Cipta Dilindungi | Website Resmi Pemerintah Daerah</span>
+      <span>Dibangun dengan ❤️ untuk pelayanan publik</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab">
+  <button class="fab-btn fab-wa" title="Chat WhatsApp" onclick="window.open('https://wa.me/6281200000000','_blank')">💬</button>
+  <button class="fab-btn fab-top" title="Ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+</div>
+
+<script>
+  // ── EDIT MODE ──
+  let editMode = false;
+  const editableIds = [
+    'topbar','stat1','stat2','stat3','stat4',
+    'alamat','telepon','email','jamLayanan'
+  ];
+  const editableTags = ['h1','h2','h3','h4','p','span','a','strong','li'];
+
+  function toggleEdit() {
+    editMode = !editMode;
+    const bar = document.getElementById('editBar');
+    bar.classList.toggle('active', editMode);
+    document.body.style.paddingTop = editMode ? '44px' : '0';
+
+    if (editMode) {
+      // make all content-text editable
+      editableTags.forEach(tag => {
+        document.querySelectorAll(tag).forEach(el => {
+          if (!el.closest('.edit-bar') && !el.closest('nav button') && !el.closest('script')) {
+            el.setAttribute('contenteditable', 'true');
+          }
+        });
+      });
+    } else {
+      document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    }
+  }
+
+  function saveEdits() {
+    alert('💾 Untuk menyimpan website yang sudah diedit:\n\n1. Tekan Ctrl+S (Windows) atau Cmd+S (Mac) untuk menyimpan halaman\n2. Atau tekan Ctrl+P → Simpan sebagai PDF\n3. Atau klik kanan → Simpan Halaman Sebagai\n\nFile HTML tersimpan bisa dibuka langsung di browser kapan saja!');
+  }
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  // ── ACTIVE NAV ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
